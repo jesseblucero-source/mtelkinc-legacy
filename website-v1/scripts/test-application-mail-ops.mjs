@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { runMailOps, submissionForRecovery } from './application-mail-ops.mjs';
+import { applicationKey } from '../netlify/lib/application-delivery.mjs';
+
+const id = '000000000000000000000001', formID = '000000000000000000000002';
+const data = { email: 'fixture@example.com', application_reference: 'MTELK-OPS-FIXTURE', ein: '00-0000000', signature_name: 'Fixture Signer' };
+const forms = [{ id: formID, name: 'dealer-application-fr', site_id: '2235167f-7f96-4631-a741-1394bfa6b8d0' }];
+const api = async operation => operation === 'listFormSubmission' ? { id, form_id: formID, data } : forms;
+const record = await submissionForRecovery(id, api);
+assert.equal(record.data['form-name'], 'dealer-application-fr');
+assert.equal(record.key, applicationKey(record.data));
+await assert.rejects(submissionForRecovery('bad-id', api));
+await assert.rejects(submissionForRecovery(id, async op => op === 'listFormSubmission' ? { id, form_id: 'different', data } : forms));
+await assert.rejects(submissionForRecovery(id, async op => op === 'listFormSubmission' ? { id, form_id: formID, data, spam: true } : forms));
+await assert.rejects(submissionForRecovery(id, async op => op === 'listFormSubmission' ? { id, form_id: formID, data: { ...data, application_form: 'dealer-application-de' } } : forms));
+let requests = [], output = [];
+const deps = { api, getEnv: () => 'fixture-operator-secret-'.repeat(3), output: value => output.push(value), fetcher: async (url, init) => {
+  assert.equal(url, 'https://www.mtelkinc.com/.netlify/functions/application-mail-admin');
+  assert.equal(init.redirect, 'error');
+  requests.push(JSON.parse(init.body));
+  return Response.json({ key: record.key, recipients: ['phillip','jesse','applicant'].map(role => ({ role, status: 'accepted' })) });
+} };
+assert.equal(await runMailOps(['status', id], deps), 0);
+assert(!Object.hasOwn(requests[0], 'data'), 'status sends no application answers');
+await assert.rejects(runMailOps(['retry', id], deps));
+assert.equal(requests.length, 1, 'retry requires the verified-Forms check');
+assert.equal(await runMailOps(['retry', id, '--verified-in-forms'], deps), 0);
+assert.equal(requests[1].action, 'retry-rejected');
+assert.equal(requests[1].data.email, data.email);
+for (const value of Object.values(data)) assert(!JSON.stringify(output).includes(value));
+assert(output.every(value => value.inboxDeliveryVerified === false));
+let connectionAPI = 0;
+assert.equal(await runMailOps(['connection'], { ...deps, api: async () => { connectionAPI++; }, fetcher: async () => Response.json({ status: 'verified', emailsSent: 0 }) }), 0);
+assert.equal(connectionAPI, 0, 'connection verification must not read applicant records');
+await assert.rejects(runMailOps(['status', id], { ...deps, getEnv: () => undefined }));
+await assert.rejects(runMailOps(['status', id], { ...deps, fetcher: async () => Response.json({ key: record.key, recipients: [{ role: 'phillip', status: data.email }] }) }));
+console.log('PASS: private targeted record lookup, trusted form routing, spam/conflict checks, no-send status, explicit retry intent, no redirects and redacted output. No network or email used.');

@@ -1,18 +1,24 @@
 {
   "name": "MT E.L.K., INC.",
-  "version": "1.4.0",
-  "label": "Dealer application progress, validation and review",
-  "release_date": "2026-11-19",
+  "version": "1.5.0",
+  "label": "Gated dealer and distributor application mail handoff",
+  "release_date": "2026-12-15",
   "production_url": "https://www.mtelkinc.com",
   "github_repository": "jesseblucero-source/mtelkinc-legacy",
   "snapshot_directory": "website-v1",
-  "publication_scope": "Application feedback and review editing only; questionnaire, submission and signature delivery remain unchanged. No sender activation or merchant changes.",
-  "operational_caveat": "V1 records the published baseline; it does not certify payment settlement, company-sender email delivery or every additional domain.",
+  "publication_scope": "Explicit form routing plus protected company-mail infrastructure, immutable per-recipient retry records and localized receipts. Sending remains disabled.",
+  "operational_caveat": "Company SMTP and actual recipient inbox delivery remain unverified. Public asset checks do not certify email delivery, merchant settlement or every additional domain.",
   "dist_file_count": 1088,
-  "dist_manifest_sha256": "3d3b5ddc8fdf24060b7ea8093523d7b3771e6af729f440e2bf11aa6fa227e08b",
+  "dist_manifest_sha256": "e6cf963c54b45f9527d5404984d6f2fe50a16310a1cbb9a77cdb0318b3b2a713",
   "baseline_tag": "v1.0.0",
   "baseline_commit": "317a1e22d740dbd4852ae76cc7705cc382ecec70",
-  "publication_status": "published; live application UI and registered forms verified",
-  "previous_production_deploy_id": "6affbf9896b0a78ee666e13b",
-  "production_deploy_id": "6affc9973f96aa3f89c1c2bc"
+  "publication_status": "published; private runtime, create-once storage, authentication and disabled gate verified; company sending inactive",
+  "previous_production_deploy_id": "6affc9973f96aa3f89c1c2bc",
+  "production_deploy_id": "6b221a5c335b4cd2a84a2ecf",
+  "release_date_timezone": "America/Denver",
+  "server_function_names": [
+    "application-mail-admin",
+    "submission-created"
+  ],
+  "application_mail_enabled": false
 }

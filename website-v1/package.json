@@ -1,12 +1,13 @@
 {
   "name": "mtelkinc-final-website",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "MT E.L.K., INC. website and guided training",
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@netlify/blobs": "^10.7.13",
     "@netlify/functions": "^6.0.3",
     "@pdf-lib/fontkit": "^1.1.1",
     "nodemailer": "^10.1.7",
@@ -19,14 +20,15 @@
   },
   "scripts": {
     "build": "python3 scripts/build-release.py",
-    "test:mail": "node scripts/test-application-notification.mjs && node scripts/test-application-mail-preflight.mjs",
+    "test:mail": "node scripts/test-application-notification.mjs && node scripts/test-application-mail-preflight.mjs && node scripts/test-application-delivery.mjs && node scripts/test-application-mail-ops.mjs",
     "verify:mail": "node scripts/verify-application-email.mjs",
     "test:closeout": "node scripts/test-closeout.cjs",
     "package:static": "python3 scripts/package-static-routing.py",
     "test:authority": "python3 scripts/validate-public-authority.py && python3 scripts/test-canada-reconciliation.py",
     "refresh:catalog": "node scripts/refresh-public-catalog.cjs",
     "test:comparison": "python3 scripts/validate-catalog-comparison.py && node scripts/test-catalog-comparison.cjs",
-    "test:application-experience": "python3 scripts/validate-application-experience.py && node scripts/test-application-experience.cjs"
+    "test:application-experience": "python3 scripts/validate-application-experience.py && node scripts/test-application-experience.cjs",
+    "application:mail": "node scripts/application-mail-ops.mjs"
   },
   "packageManager": "pnpm@11.25.0"
 }

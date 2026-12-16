@@ -48,5 +48,5 @@ for bot in ['GPTBot','ClaudeBot','Google-Extended','CCBot']:assert 'User-agent: 
 for p in DIST.rglob('*'):
  if p.is_file():assert not any(x in p.parts for x in ['.git','.netlify','node_modules','docs']),str(p)
 assert not list((DIST/'catalog').rglob('*.map'))
-report={'pages':pages,'canonical_urls':len(canonicals),'products':product_schemas,'breadcrumb_lists':schema_breadcrumbs,'json_ld_blocks_parsed':schemas,'ai_documents':2,'sitemap':'local destinations validated','schema_validation':'Local JSON/property checks; Google Rich Results/merchant eligibility not certified. Static offers intentionally omitted.','catalog_age_days':(datetime.date.today()-datetime.date.fromisoformat(source['captured_on'])).days}
+report={'pages':pages,'canonical_urls':len(canonicals),'products':product_schemas,'breadcrumb_lists':schema_breadcrumbs,'json_ld_blocks_parsed':schemas,'ai_documents':2,'sitemap':'local destinations validated','schema_validation':'Local JSON/property checks; Google Rich Results/merchant eligibility not certified. Static offers intentionally omitted.','catalog_age_days':(datetime.datetime.now(datetime.timezone.utc).date()-datetime.date.fromisoformat(source['captured_on'])).days}
 (ROOT/'reports/public-authority-validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

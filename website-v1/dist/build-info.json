@@ -1,6 +1,6 @@
 {
   "name": "MT E.L.K., INC.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "baseline": "v1.0.0",
-  "scope": "Dealer/distributor application progress, validation and review editing; existing catalog, media and merchant storefront preserved. SMTP activation separately gated."
+  "scope": "Dealer/distributor mail delivery infrastructure and explicit form routing; company sending remains disabled pending SMTP and inbox verification."
 }

@@ -4,6 +4,7 @@ import schema from '../../content/dealer-application.json' with { type: 'json' }
 const forms = new Set(['dealer-application', 'dealer-application-fr', 'dealer-application-es', 'dealer-application-de']);
 const recipient = 'phillip@elkinc.com';
 const metadataLabels = {
+  application_form: 'Application form',
   application_reference: 'Application reference', application_language: 'Application language',
   submitted_at: 'Applicant-reported submission time', review_route: 'Review route',
   review_checks: 'Review checks', signature_name: 'Typed signature',
@@ -15,6 +16,9 @@ const metadataLabels = {
 };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const scalar = value => typeof value === 'string' ? value : '';
+const answer = value => typeof value === 'string' ? value
+  : Array.isArray(value) ? value.map(answer).join('; ')
+    : value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
 
 export function buildNotification(data, from, now = new Date()) {
   if (!data || !forms.has(data['form-name'])) return null;
@@ -24,7 +28,7 @@ export function buildNotification(data, from, now = new Date()) {
   const excluded = new Set(['bot-field', 'g-recaptcha-response', 'form-name']);
   const order = [...new Set([...labels.keys(), ...Object.keys(metadataLabels), ...Object.keys(data)])];
   const rows = order.filter(key => Object.hasOwn(data, key) && !excluded.has(key))
-    .map(key => [labels.get(key) || metadataLabels[key] || key, scalar(data[key]) || '(Not provided)']);
+    .map(key => [labels.get(key) || metadataLabels[key] || key, answer(data[key]) || '(Not provided)']);
   const reference = scalar(data.application_reference);
   const safeReference = /^[A-Z0-9-]{1,80}$/.test(reference) ? reference : 'See details';
   const receivedAt = now.toISOString();
@@ -56,7 +60,8 @@ export function buildApplicantReceipt(data, from) {
     es: ['Solicitud recibida', 'Hemos recibido su solicitud de distribuidor o minorista. Nuestro equipo la revisará y le comunicará los siguientes pasos. Este acuse de recibo no es una aprobación.'],
     de: ['Bewerbung eingegangen', 'Wir haben Ihre Händler- oder Vertriebspartnerbewerbung erhalten. Unser Team prüft sie und informiert Sie über die nächsten Schritte. Diese Eingangsbestätigung ist keine Genehmigung.']
   }[lang];
-  const text = 'MT E.L.K., INC.\n\n'+copy[1]+(reference?'\n\nReference: '+reference:'')+'\n\nhttps://www.mtelkinc.com/support/';
+  const referenceLabel = { en: 'Reference', fr: 'Référence', es: 'Referencia', de: 'Referenz' }[lang];
+  const text = 'MT E.L.K., INC.\n\n'+copy[1]+(reference?'\n\n'+referenceLabel+': '+reference:'')+'\n\nhttps://www.mtelkinc.com/'+(lang==='en'?'':lang+'/')+'support/';
   const key = createHash('sha256').update(data['form-name']+address+reference).digest('hex');
   return {from:{name:'MT E.L.K., INC.',address:from.toLowerCase()},to:address,replyTo:from.toLowerCase(),subject:'MT E.L.K., INC. - '+copy[0],text,messageId:'<receipt-'+key+'@mtelkinc.com>',disableFileAccess:true,disableUrlAccess:true};
 }
@@ -82,27 +87,4 @@ export function smtpSettings(getEnv) {
   };
 }
 
-export async function notifyApplication(event, { getEnv, createTransport, now = () => new Date() }) {
-  if (!forms.has(event?.data?.['form-name'])) return { status: 'ignored' };
-  if (getEnv('APPLICATION_MAIL_ENABLED') !== 'true') return { status: 'disabled' };
-  const settings = smtpSettings(getEnv);
-  const message = buildNotification(event.data, settings.from, now());
-  const transport = createTransport(settings.transport);
-  try {
-    const result = await transport.sendMail(message);
-    if (![recipient, 'jesse@elkinc.com'].every(expected => result.accepted?.some(address => String(address).toLowerCase() === expected))) {
-      throw new Error('Recipient not accepted');
-    }
-    const receipt = buildApplicantReceipt(event.data, settings.from);
-    if (receipt) {
-      const confirmation = await transport.sendMail(receipt);
-      if (!confirmation.accepted?.some(address => String(address).toLowerCase() === receipt.to.toLowerCase())) throw new Error('Receipt not accepted');
-    }
-    return { status: 'accepted', receipt: receipt ? 'accepted' : 'invalid-email' };
-  } catch {
-    // Avoid logging applicant answers, tax IDs, SMTP credentials or raw provider errors.
-    throw new Error('Application notification was not confirmed by the outgoing mail service.');
-  } finally {
-    transport.close?.();
-  }
-}
+export { notifyApplication } from './application-delivery.mjs';

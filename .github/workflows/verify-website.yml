@@ -32,3 +32,24 @@ jobs:
           node --check --input-type=module < dist/dealer-application.js
       - name: Preserve original documents
         run: git diff --exit-code -- dist/records dist/downloads
+
+  application-mail-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website-v1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies without lifecycle scripts
+        run: npx --yes pnpm@11.25.0 install --frozen-lockfile --ignore-scripts
+      - name: Verify application delivery without sending emails
+        run: npx --yes pnpm@11.25.0 test:mail
+      - name: Bundle protected application functions
+        run: npx --yes pnpm@11.25.0 exec esbuild netlify/functions/submission-created.mts netlify/functions/application-mail-admin.mts --bundle --platform=node --format=esm --outdir=/tmp/mtelk-mail-functions

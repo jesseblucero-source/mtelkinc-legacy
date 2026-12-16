@@ -1,5 +1,6 @@
-# MT E.L.K., INC. — 1.4.0
+# MT E.L.K., INC. — 1.5.0
 
+The 1.5.0 release adds private, gated application mail delivery and recovery, with 85 registered fields per language form. Company sending remains disabled until SMTP, mail DNS and actual inbox delivery are verified. Public content remains statically generated. See [the release notes](docs/release-1.5.0.md) and [mail handoff procedures](docs/application-mail-handoff.md).
 
 The 1.4.0 application update adds localized progress, linked validation errors and review editing while retaining all 67 questions, 84 registered fields and original submission/signature logic. It adds no answer storage, tracking or mail activation. See docs/release-1.4.0.md.
 
@@ -9,13 +10,13 @@ The 1.3.0 release adds four localized three-product comparison pages, shareable 
 
 The 1.2.0 extension generates 57 stable product guides and 44 localized catalog/category pages from the existing public Ecwid catalog, plus llms.txt, llms-full.txt, a public product knowledge graph, canonical schema, sitemap and crawler policy. Live prices, stock, options, cart and checkout remain in Ecwid. Catalog facts were refreshed November 19, 2026; refresh through the read-only importer and review changes before publishing. See docs/release-1.2.0.md for the public engineering release record. Executive/business acceptance handoffs remain local.
 
-The tagged `v1.0.0` remains the immutable V1 baseline. The active static release retains guided University training in English, French, Spanish and German, production-domain canonical metadata, consolidated CSS delivery, and repeatable release checks. The V1 pull request is merged.
+The tagged `v1.0.0` remains the immutable V1 baseline. The active website retains guided University training in English, French, Spanish and German, production-domain canonical metadata, consolidated CSS delivery, and repeatable release checks. The V1 pull request is merged.
 
 The 1.1.1 patch adds responsive AVIF hero variants with WebP fallbacks and a matching preload on all four homepages. English initialization restores persistent translated controls without rescanning the entire static page. Original imagery and current cinematic motion remain. See `reports/home-delivery-performance.json` for paired CDN lab measurements and `PERFORMANCE-1.1.1.md` for the release assessment.
 
 ## Build and verify this release
 
-Use Node 22+, Python 3.9+ and pnpm 11.25.0. From this directory:
+Use Node 24, Python 3.9+ and pnpm 11.25.0. From this directory:
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -28,7 +29,8 @@ pnpm exec playwright install chromium webkit
 pnpm test:closeout
 node scripts/test-public-authority.cjs http://127.0.0.1:8772
 node scripts/test-catalog-store-flow.cjs http://127.0.0.1:8772
-pnpm package:static
+pnpm package:static # Static-only archive; excludes application mail functions.
+python3 scripts/package-application-mail.py --stage-disabled # Mail-preserving release wrapper.
 ```
 
 This is a deterministic incremental build on the retained static website; it is not a reconstruction of the original project from an empty dist directory. Preserve dist, content, templates and scripts together. Original PDFs and scans remain unchanged. The required on-site video preservation script runs before resource-index refresh. `pnpm-lock.yaml` is authoritative.
@@ -37,7 +39,7 @@ This is a deterministic incremental build on the retained static website; it is 
 
 University contains 11 existing verified lessons with model/species paths, embedded playback, explicit reviewed checkboxes, a reset confirmation and a downloadable personal plan. Progress is saved in this browser only. No learner accounts, exams or certificates are claimed. Video audio remains in its original language; original documents and English business PDFs are labeled accordingly.
 
-The SMTP notification/receipt code is prepared under netlify but deliberately excluded by the configured empty-functions directory. Its tests do not send email. Enable it only after Functions-scoped host/port/password configuration, SMTP connection validation and a labeled end-to-end delivery check. Staff To/Cc is phillip@elkinc.com / jesse@elkinc.com; From is jesse@mtelkinc.com. Existing Netlify form notifications remain in place in the meantime. SMTP acceptance is not proof of inbox placement. A retried event can resend an already accepted message; there is no exactly-once guarantee.
+The notification/receipt code under netlify is deployed as gated private infrastructure. APPLICATION_MAIL_ENABLED remains false until authenticated SMTP, sender DNS and actual recipient inboxes are verified. Native staff alerts remain enabled. Protected recovery skips accepted recipients and holds uncertain outcomes for review. The private operator credential is never published. Use the application-mail wrapper, not the static-only archive, for deployments that must preserve these functions.
 
 Run `npm run test:mail` for offline message and connection-check tests. After securely injecting the confirmed mail settings into a trusted environment, `npm run verify:mail` checks encrypted SMTP login without sending a message. It emits only status codes and missing variable names. Connection verification does not establish delivery; complete the labeled submission and inbox check before declaring notifications operational. See `reports/application-sender-setup.md`.
 
