@@ -1,4 +1,4 @@
-"""Enhance retained application pages without changing questionnaire names or destinations."""
+"""Enhance retained applications; preserve questions and add a durable mail-routing field."""
 from pathlib import Path
 import json,re,hashlib
 from html.parser import HTMLParser
@@ -19,11 +19,17 @@ rows=[]
 for lang,c in copy.items():
  p=dist/(''if lang=='en'else lang)/'dealer-application/index.html';text=p.read_text()
  form=re.search(r'<form id="dealer-application".*?</form>',text,re.S)[0];before=names(form)
+ formname='dealer-application'+(''if lang=='en'else '-'+lang)
+ if 'application_form' not in before:
+  match_form=re.search(r'<form id="dealer-application"[^>]*>',text)
+  text=text[:match_form.end()]+f'<input type="hidden" name="application_form" value="{formname}">'+text[match_form.end():]
+ else:
+  assert f'name="application_form" value="{formname}"' in form,'Unexpected application mail route.'
  pattern=r'(<script type="application/json" id="dealer-application-data">)(.*?)(</script>)';match=re.search(pattern,text,re.S);assert match
  data=json.loads(match[2]);data['experience_ui']=c
  encoded=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c');text=text[:match.start(2)]+encoded+text[match.end(2):]
  text=re.sub(r'(/dealer-application\.js)(?:\?v=[a-f0-9]+)?',lambda m:m[1]+'?v='+digest(dist/'dealer-application.js'),text)
  text=re.sub(r'(/dealer-application\.css)(?:\?v=[a-f0-9]+)?',lambda m:m[1]+'?v='+digest(dist/'dealer-application.css'),text)
- form=re.search(r'<form id="dealer-application".*?</form>',text,re.S)[0];after=names(form);assert before==after
- p.write_text(text);rows.append({'lang':lang,'questionnaire_fields':len(data['fields']),'registered_field_names':len([n for n in after if n!='form-name']),'field_names_unchanged':True,'submission_destination_unchanged':True})
-(root/'reports/application-experience-build.json').write_text(json.dumps({'pages':rows,'stores_answers':False,'new_form_fields':0,'sends_messages':False},indent=2)+'\n');print('Enhanced four retained applications; questionnaire names and submission destinations preserved.')
+ form=re.search(r'<form id="dealer-application".*?</form>',text,re.S)[0];after=names(form);assert set(after)==set(before)|{'application_form'}
+ p.write_text(text);rows.append({'lang':lang,'questionnaire_fields':len(data['fields']),'registered_field_names':len([n for n in after if n!='form-name']),'questionnaire_names_unchanged':True,'submission_destination_unchanged':True})
+(root/'reports/application-experience-build.json').write_text(json.dumps({'pages':rows,'stores_answers':False,'additional_routing_field':'application_form','sends_messages':False},indent=2)+'\n');print('Enhanced four retained applications; questions and destinations preserved; explicit mail routing retained.')

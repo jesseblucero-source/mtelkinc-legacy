@@ -2,6 +2,7 @@
 from pathlib import Path
 import runpy,hashlib,json,re,sys,os
 root=Path(__file__).resolve().parents[1];os.chdir(root)
+version=json.loads((root/'package.json').read_text())['version']
 (root/'empty-functions').mkdir(exist_ok=True)
 assert not list((root/'empty-functions').glob('*.mts')),'SMTP activation requires an explicit functions release.'
 assert (root/'dist/index.html').is_file(),'Restore the website-v1/dist baseline from GitHub tag v1.0.0 before building.'
@@ -50,7 +51,7 @@ optimizer=root/'scripts/optimize-delivery.py'
 source=optimizer.read_text().replace("root=Path(__file__).resolve().parent.parent;dist=root/'dist'","root=Path.cwd();dist=root/'dist'")
 exec(compile(source,str(optimizer),'exec'),{'__name__':'__main__'})
 for path,sha in protected.items():assert hashlib.sha256((root/'dist'/path).read_bytes()).hexdigest()==sha,'Original document changed: '+path
-release={'name':'MT E.L.K., INC.','version':'1.4.0','baseline':'v1.0.0','scope':'Dealer/distributor application progress, validation and review editing; existing catalog, media and merchant storefront preserved. SMTP activation separately gated.'}
+release={'name':'MT E.L.K., INC.','version':version,'baseline':'v1.0.0','scope':'Dealer/distributor mail delivery infrastructure and explicit form routing; company sending remains disabled pending SMTP and inbox verification.'}
 (root/'dist/build-info.json').write_text(json.dumps(release,indent=2)+'\n')
-(root/'reports/closeout-build.json').write_text(json.dumps({'version':'1.4.0','original_documents_verified':len(protected),'stages':['public-authority','home-delivery','guided-university','keep-videos-on-site','resource-index','video-compatibility','document-viewer','canonical','delivery']},indent=2)+'\n')
-print('Built 1.4.0; original source documents preserved. Run test:closeout before packaging/deploying.')
+(root/'reports/closeout-build.json').write_text(json.dumps({'version':version,'original_documents_verified':len(protected),'stages':['public-authority','home-delivery','guided-university','keep-videos-on-site','resource-index','video-compatibility','document-viewer','canonical','delivery']},indent=2)+'\n')
+print('Built '+version+'; original source documents preserved. Run test:closeout before packaging/deploying.')

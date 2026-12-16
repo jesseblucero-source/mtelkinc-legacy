@@ -1,13 +1,14 @@
 {
   "source": "https://elkinc.com/products/",
   "store_id": 117609763,
-  "captured_on": "2026-11-19",
+  "captured_on": "2026-12-16",
   "capture_method": "Read-only browser response from the existing public Ecwid storefront; public identity, approved description and images only.",
   "usage": "Authoritative public identity snapshot of Ecwid. Merchant catalog remains the source of truth; pricing, inventory, options and checkout stay live there. No private merchant data.",
   "products": [
     {
       "id": 751638439,
       "name": "HOW TO POWER BUGLE ELK DVD",
+      "brand": "MT Elk Inc",
       "sku": "00032",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931437.jpg",
@@ -39,6 +40,7 @@
     {
       "id": 751638440,
       "name": "POWER BUGLING INSTRUCTIONAL CD",
+      "brand": "MT Elk Inc",
       "sku": "00022",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933103.jpg",
@@ -68,6 +70,7 @@
     {
       "id": 751638443,
       "name": "DEER TALK The DEER STOPPER CALL",
+      "brand": "MT Elk Inc",
       "sku": "00004",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931432.jpg",
@@ -117,6 +120,7 @@
     {
       "id": 751638444,
       "name": "POWER BUGLE PROTECTIVE CAP",
+      "brand": "MT Elk Inc",
       "sku": "00065",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933230.jpg",
@@ -147,6 +151,7 @@
     {
       "id": 751638445,
       "name": "CALL CARRYING LANYARD",
+      "brand": "MT Elk Inc",
       "sku": "00064",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933213.jpg",
@@ -179,6 +184,7 @@
     {
       "id": 751638446,
       "name": "POWER HOWLING COYOTES DVD",
+      "brand": "MT Elk Inc",
       "sku": "00056",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931394.jpg",
@@ -209,6 +215,7 @@
     {
       "id": 751638447,
       "name": "DEER CALLING INSTRUCTIONAL CD",
+      "brand": "MT Elk Inc",
       "sku": "00021",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931360.jpg",
@@ -239,6 +246,7 @@
     {
       "id": 751638448,
       "name": "THE DEER HUNTER DVD",
+      "brand": "MT Elk Inc",
       "sku": "00037",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931406.jpg",
@@ -269,6 +277,7 @@
     {
       "id": 751638449,
       "name": "HUNTING COYOTES DVD",
+      "brand": "MT Elk Inc",
       "sku": "00057",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933221.jpg",
@@ -299,6 +308,7 @@
     {
       "id": 751638450,
       "name": "DEER TALK BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00026",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931414.jpg",
@@ -330,6 +340,7 @@
     {
       "id": 751638454,
       "name": "BEARS & BEAR HUNTERS DVD",
+      "brand": "MT Elk Inc",
       "sku": "00034",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933795.jpg",
@@ -359,6 +370,7 @@
     {
       "id": 751638456,
       "name": "COYOTE ACTION DVD",
+      "brand": "MT Elk Inc",
       "sku": "00058",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933811.jpg",
@@ -389,6 +401,7 @@
     {
       "id": 751638460,
       "name": "3' x 3' Ghillie Sheets",
+      "brand": "MT Elk Inc",
       "sku": "00095",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934036.jpg",
@@ -418,6 +431,7 @@
     {
       "id": 751638461,
       "name": "HOW TO TALK TO THE DEER DVD",
+      "brand": "MT Elk Inc",
       "sku": "00030",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934027.jpg",
@@ -450,6 +464,7 @@
     {
       "id": 751638462,
       "name": "Power Bugle Pro Edition",
+      "brand": "MT Elk Inc",
       "sku": "00106",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933540.jpg",
@@ -492,6 +507,7 @@
     {
       "id": 751638466,
       "name": "ELK TALK BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00023",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933887.jpg",
@@ -522,6 +538,7 @@
     {
       "id": 751638467,
       "name": "ANTELOPE TALK CALL",
+      "brand": "MT Elk Inc",
       "sku": "00005",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933655.jpg",
@@ -564,6 +581,7 @@
     {
       "id": 751638468,
       "name": "FOOLIN' COYOTES DVD",
+      "brand": "MT Elk Inc",
       "sku": "00061",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933868.jpg",
@@ -594,6 +612,7 @@
     {
       "id": 751638674,
       "name": "COW CALLING INSTRUCTIONAL CD",
+      "brand": "MT Elk Inc",
       "sku": "00020",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931402.jpg",
@@ -623,6 +642,7 @@
     {
       "id": 751638675,
       "name": "*COW TALK W/ DVD PACKAGE SPECIAL",
+      "brand": "MT Elk Inc",
       "sku": "00080",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931364.jpg",
@@ -654,6 +674,7 @@
     {
       "id": 751638678,
       "name": "SASKATCHEWAN GIANT BUCKS DVD",
+      "brand": "MT Elk Inc",
       "sku": "00046",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931422.jpg",
@@ -684,6 +705,7 @@
     {
       "id": 751638686,
       "name": "WHITETAIL HOOKER DVD",
+      "brand": "MT Elk Inc",
       "sku": "00049",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931410.jpg",
@@ -714,6 +736,7 @@
     {
       "id": 751638687,
       "name": "ELK DVD",
+      "brand": "MT Elk Inc",
       "sku": "00050",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933141.jpg",
@@ -744,6 +767,7 @@
     {
       "id": 751638688,
       "name": "ELK CALLING...SOUNDS TO SUCCESS DVD",
+      "brand": "MT Elk Inc",
       "sku": "00059",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932429.jpg",
@@ -775,6 +799,7 @@
     {
       "id": 751638689,
       "name": "WHITETAIL COUNTRY DVD",
+      "brand": "MT Elk Inc",
       "sku": "00048",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932417.jpg",
@@ -805,6 +830,7 @@
     {
       "id": 751638691,
       "name": "HOW TO TALK TO THE ANTELOPE DVD",
+      "brand": "MT Elk Inc",
       "sku": "00031",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932497.jpg",
@@ -836,6 +862,7 @@
     {
       "id": 751638693,
       "name": "YOTE BUSTER REPLACEMENT REEDS",
+      "brand": "MT Elk Inc",
       "sku": "00019",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934040.jpg",
@@ -867,6 +894,7 @@
     {
       "id": 751638696,
       "name": "*POWER HOWLER W/ DVD PACKAGE SPECIAL",
+      "brand": "MT Elk Inc",
       "sku": "00082",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/products/751638696/4926933609.jpg",
@@ -898,6 +926,7 @@
     {
       "id": 751638697,
       "name": "POWER BANDS - WHITE",
+      "brand": "MT Elk Inc",
       "sku": "00015",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934048.jpg",
@@ -942,6 +971,7 @@
     {
       "id": 751638698,
       "name": "Royal Bugle Pro Edition",
+      "brand": null,
       "sku": "00110",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933613.jpg",
@@ -984,6 +1014,7 @@
     {
       "id": 751638699,
       "name": "POWER BANDS - GRAY",
+      "brand": "MT Elk Inc",
       "sku": "00016",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933854.jpg",
@@ -1028,6 +1059,7 @@
     {
       "id": 751638700,
       "name": "DOGGING COYOTES II DVD",
+      "brand": "MT Elk Inc",
       "sku": "00054",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933842.jpg",
@@ -1058,6 +1090,7 @@
     {
       "id": 751638704,
       "name": "COW TALK REPLACEMENT BANDS",
+      "brand": "MT Elk Inc",
       "sku": "00012",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933799.jpg",
@@ -1101,6 +1134,7 @@
     {
       "id": 751638706,
       "name": "IN SEARCH OF MONSTER WHITETAIL DVD",
+      "brand": "MT Elk Inc",
       "sku": "00043",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933838.jpg",
@@ -1131,6 +1165,7 @@
     {
       "id": 751638707,
       "name": "DOGGING COYOTES DVD",
+      "brand": "MT Elk Inc",
       "sku": "00053",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934060.jpg",
@@ -1161,6 +1196,7 @@
     {
       "id": 751638709,
       "name": "POWER HOWLER",
+      "brand": "MT Elk Inc",
       "sku": "00009",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/products/751638709/4926934018.jpg",
@@ -1203,6 +1239,7 @@
     {
       "id": 751638711,
       "name": "ELK TACTICS BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00025",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933645.jpg",
@@ -1233,6 +1270,7 @@
     {
       "id": 751638712,
       "name": "WESTERN DEER HUNTING DVD",
+      "brand": "MT Elk Inc",
       "sku": "00052",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933640.jpg",
@@ -1264,6 +1302,7 @@
     {
       "id": 751639125,
       "name": "*DEER TALK W/ DVD PACKAGE",
+      "brand": "MT Elk Inc",
       "sku": "00079",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932369.jpg",
@@ -1295,6 +1334,7 @@
     {
       "id": 751639126,
       "name": "BUSTIN' COYOTES DVD",
+      "brand": "MT Elk Inc",
       "sku": "00055",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926931398.jpg",
@@ -1325,6 +1365,7 @@
     {
       "id": 751639129,
       "name": "THE WOLF HOWLER",
+      "brand": "MT Elk Inc",
       "sku": "00002",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932461.jpg",
@@ -1367,6 +1408,7 @@
     {
       "id": 751639131,
       "name": "SAVAGE WILD DVD",
+      "brand": "MT Elk Inc",
       "sku": "00047",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932348.jpg",
@@ -1396,6 +1438,7 @@
     {
       "id": 751639132,
       "name": "ELK HUNTER BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00024",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933169.jpg",
@@ -1426,6 +1469,7 @@
     {
       "id": 751639135,
       "name": "*Power Bugle Pro Edition Package Special",
+      "brand": "MT Elk Inc",
       "sku": "00107",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933117.jpg",
@@ -1456,6 +1500,7 @@
     {
       "id": 751639136,
       "name": "GREEN BANDS (Replace with Black Bands)",
+      "brand": "MT Elk Inc",
       "sku": "00017",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933059.jpg",
@@ -1488,6 +1533,7 @@
     {
       "id": 751639137,
       "name": "YOTE SQUEAKER",
+      "brand": "MT Elk Inc",
       "sku": "00010",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926932356.jpg",
@@ -1518,6 +1564,7 @@
     {
       "id": 751639142,
       "name": "COW TALK ELK CALL",
+      "brand": "MT Elk Inc",
       "sku": "00003",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933229.jpg",
@@ -1560,6 +1607,7 @@
     {
       "id": 751639143,
       "name": "DEER TALK REPLACEMENT BANDS",
+      "brand": "MT Elk Inc",
       "sku": "00013",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934052.jpg",
@@ -1604,6 +1652,7 @@
     {
       "id": 751639144,
       "name": "*ANTELOPE TALK W/ DVD PACKAGE SPECIAL",
+      "brand": "MT Elk Inc",
       "sku": "00081",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926934064.jpg",
@@ -1635,6 +1684,7 @@
     {
       "id": 751639145,
       "name": "POWER BANDS - BLACK",
+      "brand": "MT Elk Inc",
       "sku": "00018",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933862.jpg",
@@ -1679,6 +1729,7 @@
     {
       "id": 751639147,
       "name": "YOTE BUSTER",
+      "brand": "MT Elk Inc",
       "sku": "00001",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933577.jpg",
@@ -1715,6 +1766,7 @@
     {
       "id": 751639150,
       "name": "ANTELOPE TALK BANDS",
+      "brand": "MT Elk Inc",
       "sku": "00014",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933555.jpg",
@@ -1758,6 +1810,7 @@
     {
       "id": 751639154,
       "name": "MINI GRUNT TUBE",
+      "brand": "MT Elk Inc",
       "sku": "00069",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933601.jpg",
@@ -1788,6 +1841,7 @@
     {
       "id": 751639158,
       "name": "COYOTE TACTICS DVD",
+      "brand": "MT Elk Inc",
       "sku": "00060",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933593.jpg",
@@ -1818,6 +1872,7 @@
     {
       "id": 751639161,
       "name": "BUGLE CAMO COVER",
+      "brand": "MT Elk Inc",
       "sku": "00066",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933877.jpg",
@@ -1848,6 +1903,7 @@
     {
       "id": 751639162,
       "name": "SHORT IN THE SADDLE BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00028",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933659.jpg",
@@ -1877,6 +1933,7 @@
     {
       "id": 751639164,
       "name": "COYOTE HUNTER BOOK",
+      "brand": "MT Elk Inc",
       "sku": "00027",
       "gtin": null,
       "image": "https://d2j6dbq0eux0bg.cloudfront.net/images/117609763/4926933634.jpg",

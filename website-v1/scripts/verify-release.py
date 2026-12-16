@@ -1,4 +1,4 @@
-"""Verify the active public static release without network access."""
+"""Verify published public assets offline; hosted function checks are separate."""
 from pathlib import Path
 import hashlib,json,re
 root=Path(__file__).resolve().parents[1]
@@ -18,4 +18,4 @@ assert all(p.name=='.gitkeep' for p in (root/'empty-functions').iterdir())
 for prefix in ['', 'fr/', 'es/', 'de/']:
  for page in ['', 'education/','shop/','legacy/','dealer-application/','dealer-guides/customer-support/','dealer-guides/distributor-network/']:
   assert (root/'dist'/prefix/page/'index.html').is_file(),prefix+page
-print(json.dumps({'version':release['version'],'files_verified':len(rows),'bytes_verified':sum(r['bytes'] for r in rows),'static_only':True,'production_deploy_id':release['production_deploy_id']},indent=2))
+print(json.dumps({'version':release['version'],'files_verified':len(rows),'bytes_verified':sum(r['bytes'] for r in rows),'public_assets_verified':True,'static_only':not bool(release.get('server_function_names')),'production_deploy_id':release['production_deploy_id']},indent=2))

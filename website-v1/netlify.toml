@@ -1,6 +1,7 @@
 [build]
   publish = "dist"
 
-# Company-sender SMTP is staged separately until its connection is verified.
+# Sending is gated by APPLICATION_MAIL_ENABLED in production Functions scope.
 [functions]
-  directory = "empty-functions"
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
